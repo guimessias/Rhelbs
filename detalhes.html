@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Pacote - Rhelbs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Cabeçalho -->
+  <header class="bg-white shadow p-4 flex items-center justify-between">
+    <img src="icone.ico" alt="Logo Rhelbs" class="h-14 rounded-full object-cover">
+    <nav>
+      <a href="pacotes.html" class="text-green-700 font-semibold hover:underline">← Voltar</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo -->
+  <main class="max-w-4xl mx-auto p-6 bg-white shadow rounded-lg mt-6">
+    
+    <!-- Imagem do pacote -->
+    <img id="pacote-img" src="" alt="Imagem do Pacote" class="rounded-lg w-full h-64 object-cover mb-6">
+
+    <!-- Título e preço -->
+    <div class="flex items-center justify-between mb-4">
+      <h1 id="pacote-titulo" class="text-3xl font-bold text-gray-800"></h1>
+      <span id="pacote-preco" class="text-green-700 font-bold text-xl"></span>
+    </div>
+
+    <!-- Descrição detalhada -->
+    <p id="pacote-descricao" class="text-gray-700 mb-6 leading-relaxed"></p>
+
+    <!-- Acessibilidade -->
+    <h2 class="text-xl font-semibold mb-3">Recursos de Acessibilidade:</h2>
+    <div id="pacote-acessibilidade" class="flex space-x-6 mb-6 text-green-700"></div>
+
+    <!-- Botão de reserva -->
+    <a href="pagamento.html">
+      <button class="w-full bg-green-700 text-white py-3 rounded-lg text-lg font-semibold hover:bg-green-800 transition">
+        Reservar Agora
+      </button>
+    </a>
+  </main>
+
+  <script>
+    // Dados dos pacotes
+    const pacotes = {
+      praia: {
+        img: "praia.jpg",
+        titulo: "Praia - Fortaleza",
+        preco: "R$ 2.500",
+        descricao: "Aproveite 7 dias incríveis em Fortaleza com transporte adaptado, hotel acessível e atividades inclusivas para todos. Ideal para quem busca conforto, inclusão e contato direto com a natureza.",
+        acessibilidade: [
+          { icon: "♿", label: "Cadeirantes" },
+          { icon: "👁️", label: "Guias Visuais" },
+          { icon: "🎧", label: "Suporte Auditivo" }
+        ]
+      },
+      serra: {
+        img: "serra.jpg",
+        titulo: "Serra",
+        preco: "R$ 1.800",
+        descricao: "Desfrute de 4 dias em pousada na serra com acessibilidade total, trilhas adaptadas e atendimento especializado.",
+        acessibilidade: [
+          { icon: "♿", label: "Cadeirantes" },
+          { icon: "🔊", label: "Suporte Auditivo" }
+        ]
+      },
+      amazonia: {
+        img: "amazonia.jpg",
+        titulo: "Aventura - Amazônia",
+        preco: "R$ 2.200",
+        descricao: "Explore a Amazônia por 5 dias com guias treinados em acessibilidade, hospedagem adaptada e passeios inclusivos.",
+        acessibilidade: [
+          { icon: "♿", label: "Cadeirantes" },
+          { icon: "👁️", label: "Guias Visuais" }
+        ]
+      },
+      pantanal: {
+        img: "pantanal.jpg",
+        titulo: "Natureza - Pantanal",
+        preco: "R$ 2.700",
+        descricao: "Viva 6 dias no Pantanal com trilhas adaptadas, observação de animais e estrutura acessível para todos.",
+        acessibilidade: [
+          { icon: "♿", label: "Cadeirantes" },
+          { icon: "👁️", label: "Guias Visuais" },
+          { icon: "🔊", label: "Suporte Auditivo" }
+        ]
+      },
+      salvador: {
+        img: "salvador.jpg",
+        titulo: "Cultural - Salvador",
+        preco: "R$ 2.000",
+        descricao: "Conheça Salvador em 5 dias com visitas a museus e centros culturais acessíveis, hospedagem adaptada e passeios inclusivos.",
+        acessibilidade: [
+          { icon: "♿", label: "Cadeirantes" },
+          { icon: "🎧", label: "Suporte Auditivo" },
+          { icon: "👁️", label: "Guias Visuais" }
+        ]
+      }
+    };
+
+    // Função para pegar o parâmetro da URL
+    function getPacoteParam() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('pacote');
+    }
+
+    // Renderiza os dados do pacote
+    function renderPacote() {
+      const pacoteKey = getPacoteParam();
+      const pacote = pacotes[pacoteKey] || pacotes.praia; // padrão: praia
+
+      document.getElementById('pacote-img').src = pacote.img;
+      document.getElementById('pacote-img').alt = pacote.titulo;
+      document.getElementById('pacote-titulo').textContent = pacote.titulo;
+      document.getElementById('pacote-preco').textContent = pacote.preco;
+      document.getElementById('pacote-descricao').textContent = pacote.descricao;
+
+      // Acessibilidade
+      const acessDiv = document.getElementById('pacote-acessibilidade');
+      acessDiv.innerHTML = '';
+      pacote.acessibilidade.forEach(item => {
+        const span = document.createElement('span');
+        span.className = "flex items-center space-x-2";
+        span.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
+        acessDiv.appendChild(span);
+      });
+    }
+
+    renderPacote();
+  </script>
+</body>
+</html>

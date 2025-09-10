@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhelbs - Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+
+  <!-- Card de Login -->
+  <div class="w-full max-w-sm bg-white shadow-lg rounded-2xl p-8">
+    <!-- Logo -->
+    <div class="flex justify-center mb-6">
+      <img src="icone.png" alt="Logo Rhelbs" class="h-20">
+    </div>
+
+    <!-- Título -->
+    <h1 class="text-center text-xl font-bold text-gray-800 mb-1">Bem-vindo ao Rhelbs</h1>
+    <p class="text-center text-sm text-gray-600 mb-6">Viagens inclusivas e sustentáveis</p>
+
+    <!-- Formulário -->
+    <form id="loginForm">
+      <!-- Email -->
+      <div class="mb-4">
+        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+        <input type="email" id="email" placeholder="Digite seu email" required
+               class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none">
+      </div>
+
+      <!-- Senha -->
+      <div class="mb-2">
+        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+        <input type="password" id="password" placeholder="Digite sua senha" required
+               class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none">
+      </div>
+
+      <!-- Esqueceu a senha -->
+      <div class="flex justify-end mb-4">
+        <a href="#" class="text-sm text-green-700 hover:underline">Esqueceu a senha?</a>
+      </div>
+
+      <!-- Botão Entrar -->
+      <button type="submit"
+              class="w-full bg-green-700 text-white py-2 rounded-lg hover:bg-green-800 transition">
+        Entrar
+      </button>
+    </form>
+
+    <!-- Cadastro -->
+    <p class="text-center text-sm text-gray-600 mt-6">
+      Não tem uma conta?
+      <a href="#" class="text-green-700 font-semibold hover:underline">Inscreva-se</a>
+    </p>
+  </div>
+
+  <script>
+    // Simulação de login (sem backend)
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("password").value;
+
+      if(email && senha){
+        // Redireciona para a página de pacotes
+        window.location.href = "pacotes.html";
+      } else {
+        alert("Por favor, preencha todos os campos!");
+      }
+    });
+  </script>
+</body>
+</html>
